@@ -1,27 +1,30 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Hook que inicializa Lenis para smooth scrolling premium estilo Apple.
- * Se integra con requestAnimationFrame para un scroll fluido y eficiente.
+ * Hook que inicializa Lenis (smooth scroll premium) y sincroniza con
+ * GSAP ScrollTrigger — esto permite usar timelines anclados al scroll
+ * sin que se desincronicen con el smooth scroll.
  */
 export default function useLenis() {
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       smoothTouch: false,
     });
 
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
+    // Sincroniza ScrollTrigger con cada frame de Lenis
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
 
-    // Permite navegar a anclas con scroll suave
+    // Click-to-anchor con scroll suave
     const handleAnchor = (e) => {
       const target = e.target.closest('a[href^="#"]');
       if (!target) return;
@@ -37,8 +40,8 @@ export default function useLenis() {
     document.addEventListener('click', handleAnchor);
 
     return () => {
-      cancelAnimationFrame(rafId);
       document.removeEventListener('click', handleAnchor);
+      gsap.ticker.remove(lenis.raf);
       lenis.destroy();
     };
   }, []);

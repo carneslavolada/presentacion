@@ -1,159 +1,265 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import gsap from 'gsap';
-import { FiArrowDown, FiPlay } from 'react-icons/fi';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FiArrowRight, FiPlay, FiStar } from 'react-icons/fi';
 import Embers from '../components/Embers';
 import Button from '../components/Button';
-import { brand, heroImage } from '../data/site';
+import useMouseParallax from '../hooks/useMouseParallax';
+import {
+  brand,
+  heroImage,
+  heroAccent,
+  heroBadges,
+  stats,
+} from '../data/site';
 
 /**
- * Hero fullscreen cinematográfico.
- * Capas:
- *  1) Imagen base con scale + vignette
- *  2) Gradiente animado fuego
- *  3) Partículas (Embers canvas)
- *  4) Texto con reveal por palabras
+ * Hero cinematográfico premium.
+ *
+ * Composición en capas:
+ *  0) Imagen base con parallax de scroll (translateY) + scale-in inicial
+ *  1) Gradiente fuego radial pulsante
+ *  2) Glow inferior masivo
+ *  3) Imagen flotante de acento (parallax con mouse)
+ *  4) Partículas brasas (canvas)
+ *  5) Contenido editorial: eyebrow + badges + headline + CTAs + meta
  */
 export default function Hero() {
+  const sectionRef = useRef(null);
   const titleRef = useRef(null);
+  const heroImgRef = useRef(null);
 
+  // Parallax con mouse en capas decorativas
+  useMouseParallax(sectionRef);
+
+  // Parallax basado en scroll para el fondo (framer-motion)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '25%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+
+  // Reveal palabra-por-palabra con GSAP — anclado al hero con ScrollTrigger
   useEffect(() => {
     if (!titleRef.current) return;
-    // Anima cada palabra con stagger usando GSAP
     const words = titleRef.current.querySelectorAll('.word');
-    gsap.fromTo(
-      words,
-      { y: '110%', opacity: 0, rotate: 4 },
-      {
-        y: '0%',
-        opacity: 1,
-        rotate: 0,
-        duration: 1.1,
-        ease: 'power4.out',
-        stagger: 0.09,
-        delay: 0.3,
-      },
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        words,
+        { y: '110%', opacity: 0, rotate: 3 },
+        {
+          y: '0%',
+          opacity: 1,
+          rotate: 0,
+          duration: 1.1,
+          ease: 'power4.out',
+          stagger: 0.08,
+          delay: 0.35,
+        },
+      );
+
+      // Sutil parallax adicional al headline mientras se hace scroll
+      gsap.to(titleRef.current, {
+        yPercent: -10,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="inicio"
-      className="relative min-h-screen w-full overflow-hidden grain vignette flex items-center"
+      className="relative min-h-[100svh] w-full overflow-hidden grain vignette flex items-center"
     >
-      {/* Capa: Imagen de fondo */}
+      {/* ============ CAPA 0 — Imagen base ============ */}
       <motion.div
-        initial={{ scale: 1.15 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 2.4, ease: [0.6, 0.05, 0.05, 0.95] }}
+        style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 z-0"
       >
-        <img
+        <motion.img
+          ref={heroImgRef}
           src={heroImage}
           alt=""
-          className="w-full h-full object-cover opacity-50"
+          initial={{ scale: 1.2, opacity: 0 }}
+          animate={{ scale: 1, opacity: 0.55 }}
+          transition={{ duration: 2.4, ease: [0.6, 0.05, 0.05, 0.95] }}
+          className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/70 to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/70 to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/40 to-transparent" />
       </motion.div>
 
-      {/* Capa: Gradiente animado fuego radial */}
+      {/* ============ CAPA 1 — Glow radial ============ */}
       <div
         className="absolute inset-0 z-0 bg-fire-radial opacity-90 animate-pulse-slow"
         aria-hidden="true"
       />
+
+      {/* ============ CAPA 2 — Glow inferior gigante ============ */}
       <div
-        className="absolute -bottom-1/2 left-1/2 -translate-x-1/2 w-[120vw] h-[120vw] rounded-full bg-fire-grad opacity-[0.08] blur-3xl"
+        data-parallax="0.15"
+        className="absolute -bottom-1/2 left-1/2 -translate-x-1/2 w-[140vw] h-[140vw] rounded-full bg-fire-grad opacity-[0.10] blur-3xl pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Partículas brasas */}
+      {/* ============ CAPA 3 — Imagen de acento flotante (parallax mouse) ============ */}
+      <div
+        data-parallax="0.6"
+        className="hidden lg:block absolute right-[6%] top-[14%] z-[2] w-[28vw] max-w-[420px] aspect-[4/5] pointer-events-none"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 80 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.6, delay: 1.1, ease: [0.6, 0.05, 0.05, 0.95] }}
+          className="relative w-full h-full rounded-[2rem] overflow-hidden border-fire glow-ring"
+        >
+          <img
+            src={heroAccent}
+            alt=""
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+          {/* Tag flotante sobre la imagen */}
+          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+            <span className="text-[10px] uppercase tracking-wider2 px-2.5 py-1 rounded-full glass-strong text-white/90">
+              Signature
+            </span>
+            <span className="flex items-center gap-1 text-flame-gold text-xs">
+              <FiStar fill="currentColor" /> 5.0
+            </span>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* ============ CAPA 4 — Partículas brasas ============ */}
       <Embers />
 
-      {/* Contenido */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 pt-32 pb-24">
+      {/* ============ CAPA 5 — Contenido ============ */}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 pt-32 pb-24"
+      >
+        {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="flex items-center gap-3 mb-6"
+          className="flex items-center gap-3 mb-7"
         >
           <span className="h-px w-12 bg-flame-orange" />
-          <span className="font-script text-flame-gold text-xl">
+          <span className="font-script text-flame-gold text-2xl leading-none">
             {brand.tagline}
           </span>
         </motion.div>
 
+        {/* Headline */}
         <h1
           ref={titleRef}
-          className="font-display tracking-cinema text-white leading-[0.88] text-[16vw] sm:text-[11vw] md:text-[9rem] lg:text-[11rem]"
+          className="font-display tracking-cinema text-white leading-[0.85] text-[18vw] sm:text-[13vw] md:text-[10rem] lg:text-[12rem] xl:text-[13.5rem]"
         >
-          <div className="overflow-hidden">
+          <span className="block overflow-hidden">
             <span className="word inline-block">Sabor</span>{' '}
             <span className="word inline-block text-gradient-fire text-shadow-fire">
               forjado
             </span>
-          </div>
-          <div className="overflow-hidden">
-            <span className="word inline-block">al</span>{' '}
+          </span>
+          <span className="block overflow-hidden -mt-2 sm:-mt-4">
+            <span className="word inline-block text-outline">al</span>{' '}
             <span className="word inline-block">fuego.</span>
-          </div>
+          </span>
         </h1>
 
+        {/* Badges row */}
+        <motion.ul
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.08, delayChildren: 1.4 } },
+          }}
+          className="mt-10 flex flex-wrap items-center gap-2.5 max-w-2xl"
+        >
+          {heroBadges.map((b) => (
+            <motion.li
+              key={b}
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+              }}
+              className="text-[11px] uppercase tracking-wider2 px-3 py-1.5 rounded-full glass text-white/80"
+            >
+              {b}
+            </motion.li>
+          ))}
+        </motion.ul>
+
+        {/* Subtítulo */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.3 }}
-          className="mt-8 max-w-xl text-white/70 text-lg leading-relaxed"
+          transition={{ duration: 1, delay: 1.55 }}
+          className="mt-7 max-w-xl text-white/65 text-base sm:text-lg leading-relaxed"
         >
-          {brand.claim} Buffet gourmet de carnes asadas para bodas, cumpleaños y
-          eventos privados donde el banquete se convierte en el recuerdo.
+          {brand.claim}
+          <br className="hidden sm:block" />
+          Diseñamos un banquete que se vuelve el recuerdo central de tu
+          celebración.
         </motion.p>
 
+        {/* CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.55 }}
+          transition={{ duration: 1, delay: 1.75 }}
           className="mt-10 flex flex-col sm:flex-row gap-4"
         >
           <Button href="#contacto">
-            Reservar mi evento
-            <FiArrowDown className="rotate-[-45deg]" />
+            Cotizar mi evento
+            <FiArrowRight />
           </Button>
           <Button href="#experiencia" variant="ghost">
             <FiPlay /> Ver la experiencia
           </Button>
         </motion.div>
 
-        {/* Mini-stats inferiores */}
+        {/* Stats inferiores */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1.2, delay: 1.9 }}
+          transition={{ duration: 1.2, delay: 2.05 }}
           className="mt-20 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl"
         >
-          {[
-            ['+250', 'Eventos'],
-            ['12 hrs', 'Cocción'],
-            ['100%', 'Carbón natural'],
-            ['5.0★', 'Calificación'],
-          ].map(([v, l]) => (
-            <div key={l} className="border-l border-white/10 pl-4">
+          {stats.map((s) => (
+            <div key={s.label} className="border-l border-white/10 pl-4">
               <div className="font-display text-3xl text-white tracking-wider">
-                {v}
+                {s.value}
               </div>
               <div className="text-[11px] uppercase tracking-wider2 text-white/45">
-                {l}
+                {s.label}
               </div>
             </div>
           ))}
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2.2, duration: 1 }}
+        transition={{ delay: 2.3, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 text-white/40"
       >
         <span className="text-[10px] uppercase tracking-wider2">Scroll</span>

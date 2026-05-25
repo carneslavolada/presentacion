@@ -1,5 +1,4 @@
 // Datos centralizados del sitio: facilita reemplazar texto e imágenes sin tocar componentes.
-// Las imágenes locales se importan vía Vite para que el bundler aplique el base path correcto.
 import logo from '../assets/logo.jpg';
 import buffetClasico from '../assets/buffet_clasico.jpg';
 import buffetEspecial from '../assets/buffet_especial.jpg';
@@ -11,46 +10,77 @@ export const brand = {
   claim: 'Cocinamos el momento. Servimos la memoria.',
   logo,
   phone: '+52 000 000 0000',
+  whatsapp: '5210000000000', // sin "+" — formato wa.me
   email: 'reservas@carneslavolada.mx',
   city: 'México',
+  hours: 'Lun – Dom · 9:00 a 22:00',
+  address: 'Servicio a domicilio · Zona metropolitana',
+  social: {
+    instagram: 'https://instagram.com/',
+    facebook: 'https://facebook.com/',
+    tiktok: 'https://tiktok.com/',
+  },
 };
 
 export const navLinks = [
-  { id: 'inicio', label: 'Inicio' },
   { id: 'experiencia', label: 'Experiencia' },
+  { id: 'eventos', label: 'Buffets' },
   { id: 'menu', label: 'Menú' },
-  { id: 'eventos', label: 'Eventos' },
   { id: 'galeria', label: 'Galería' },
+  { id: 'testimonios', label: 'Reseñas' },
   { id: 'contacto', label: 'Contacto' },
+];
+
+export const heroBadges = [
+  'Buffet privado',
+  'Carbón natural',
+  'Corte en vivo',
+  'Servicio premium',
+];
+
+export const marqueeItems = [
+  'Brasas vivas',
+  'Cortes premium',
+  'Servicio impecable',
+  'Eventos privados',
+  'Cocción artesanal',
+  'Sabor que se recuerda',
+  'Carbón natural',
+  'Bodas · Cumpleaños · Corporativos',
 ];
 
 export const stats = [
   { value: '+250', label: 'Eventos servidos' },
   { value: '12 hrs', label: 'Cocción lenta' },
   { value: '100%', label: 'Carbón natural' },
-  { value: '5.0', label: 'Calificación' },
+  { value: '5.0★', label: 'Calificación' },
 ];
 
-export const experiences = [
+// Storytelling editorial — bloques con imagen + texto + número
+export const story = [
   {
-    title: 'Bodas',
-    desc: 'Una experiencia gastronómica que convierte el banquete en el recuerdo central de la celebración.',
-    icon: '01',
+    chapter: '01',
+    eyebrow: 'El ritual',
+    title: 'Antes del invitado, el fuego.',
+    body: 'Encendemos brasas vivas horas antes de tu evento. El humo que perfuma el lugar es parte del montaje: aroma, sonido, anticipación. Cocinamos despacio, con la paciencia que pide el sabor real.',
+    image:
+      'https://images.unsplash.com/photo-1514516345957-556ca7d90a29?auto=format&fit=crop&w=1400&q=80',
   },
   {
-    title: 'Cumpleaños',
-    desc: 'Buffet de carnes premium servido al momento, con estaciones de corte en vivo frente a tus invitados.',
-    icon: '02',
+    chapter: '02',
+    eyebrow: 'La mesa',
+    title: 'Una escenografía que se come.',
+    body: 'Tablas de madera, sales minerales, hierbas frescas y luz cálida. Cada estación es pensada como un set fotográfico — porque sabemos que tus invitados van a recordarla.',
+    image:
+      'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1400&q=80',
   },
   {
-    title: 'Bautizos & Reuniones',
-    desc: 'Sabores artesanales, presentación cuidada y servicio impecable para celebraciones íntimas.',
-    icon: '03',
-  },
-  {
-    title: 'Eventos Corporativos',
-    desc: 'Montaje elegante y menús ejecutivos diseñados para impresionar clientes y equipos.',
-    icon: '04',
+    chapter: '03',
+    eyebrow: 'El momento',
+    title: 'Servimos donde nace la conversación.',
+    body: 'Corte en vivo frente a tus invitados, plato listo en treinta segundos, sonrisa garantizada. El banquete deja de ser logística para convertirse en parte central de la celebración.',
+    image:
+      'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1400&q=80',
   },
 ];
 
@@ -89,33 +119,44 @@ export const menu = [
 
 export const packages = [
   {
-    title: 'Buffet Clásico',
+    title: 'La Clásica',
+    subtitle: 'Buffet esencial',
     img: buffetClasico,
     badge: 'Desde 80 invitados',
+    price: 'Cotización personalizada',
+    description:
+      'La firma original. Sabores nítidos, montaje impecable, servicio fluido. El estándar que muchos copian, nadie iguala.',
     items: [
-      'Arrachera marinada',
-      'Costilla BBQ',
-      'Pollo al carbón',
+      'Arrachera marinada 24 hrs',
+      'Costilla BBQ artesanal',
+      'Pollo al carbón con hierbas',
       '3 guarniciones de la casa',
-      'Estación de salsas',
+      'Estación de salsas artesanales',
+      'Pan recién horneado',
     ],
   },
   {
-    title: 'Buffet Especial',
+    title: 'La Especial',
+    subtitle: 'Experiencia premium',
     img: buffetEspecial,
-    badge: 'Experiencia premium',
+    badge: 'Experiencia signature',
+    price: 'Cotización personalizada',
+    description:
+      'Cocción lenta, cortes premium y corte en vivo. Para celebraciones donde el banquete debe ser el protagonista absoluto.',
     items: [
-      'Brisket 12 horas',
-      'Tomahawk premium',
-      'Cordero al carbón',
+      'Brisket cocción 12 horas',
+      'Tomahawk premium al carbón',
+      'Cordero a las brasas',
       'Estación de corte en vivo',
       '5 guarniciones gourmet',
-      'Sommelier de salsas',
+      'Sommelier de salsas firmadas',
+      'Estación de postres flameados',
     ],
+    featured: true,
   },
 ];
 
-// Imágenes temporales (Unsplash) — se reemplazan más adelante.
+// Galería ampliada (Unsplash temporal — reemplazables vía site.js)
 export const gallery = [
   'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80',
   'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
@@ -123,7 +164,120 @@ export const gallery = [
   'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
   'https://images.unsplash.com/photo-1432139509613-5c4255815697?auto=format&fit=crop&w=1200&q=80',
   'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1200&q=80',
+  'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80',
 ];
 
 export const heroImage =
   'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80';
+
+// Recorte sobre la parrilla — usado en hero como capa flotante
+export const heroAccent =
+  'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=80';
+
+// =========================================================
+// POR QUÉ ELEGIRNOS — diferenciales clave de la marca
+// =========================================================
+export const differentiators = [
+  {
+    icon: 'flame',
+    title: 'Parrilleros expertos',
+    body: 'Maestros del fuego con más de una década dominando cocción lenta, sellado al carbón y técnicas artesanales de ahumado.',
+  },
+  {
+    icon: 'leaf',
+    title: 'Ingredientes premium',
+    body: 'Cortes seleccionados, hierbas frescas, sales minerales y leña de mezquite. Sin atajos. Sin congelados industriales.',
+  },
+  {
+    icon: 'plate',
+    title: 'Experiencia gourmet',
+    body: 'Cada estación es un set diseñado: presentación cuidada, aroma, textura y servicio sincronizados al detalle.',
+  },
+  {
+    icon: 'service',
+    title: 'Servicio completo',
+    body: 'Llegamos con equipo profesional, montamos, cocinamos en vivo y dejamos todo impecable. Tú solo disfrutas.',
+  },
+  {
+    icon: 'sparkle',
+    title: 'Montaje elegante',
+    body: 'Tablas de madera, luz cálida, vajilla curada. Una escenografía que se integra al diseño de tu evento.',
+  },
+  {
+    icon: 'star',
+    title: 'Atención personalizada',
+    body: 'Un coordinador asignado, menús a medida y respuesta en menos de 24 horas. Tu evento es nuestra única prioridad ese día.',
+  },
+];
+
+// =========================================================
+// PROCESO — 5 pasos del servicio
+// =========================================================
+export const processSteps = [
+  {
+    n: '01',
+    title: 'Cotizas tu evento',
+    body: 'Cuéntanos invitados, fecha y locación. Te respondemos con propuesta en menos de 24 horas.',
+  },
+  {
+    n: '02',
+    title: 'Planeamos el menú',
+    body: 'Sesión de diseño culinario: cortes, guarniciones, estaciones. Ajustamos a tu presupuesto y estilo.',
+  },
+  {
+    n: '03',
+    title: 'Llegamos y montamos',
+    body: 'Equipo profesional con horas de anticipación. Brasas encendidas, estación lista, todo en su lugar.',
+  },
+  {
+    n: '04',
+    title: 'Cocinamos en vivo',
+    body: 'Corte al momento frente a tus invitados. Sabor, espectáculo y aroma como parte del show.',
+  },
+  {
+    n: '05',
+    title: 'Disfrutas la experiencia',
+    body: 'Tú celebras. Nosotros operamos. Al final, dejamos el lugar impecable como si nunca hubiéramos estado.',
+  },
+];
+
+// =========================================================
+// ESTADÍSTICAS — contadores animados
+// =========================================================
+export const statsBig = [
+  { value: 250, suffix: '+', label: 'Eventos servidos', hint: 'Bodas, corporativos y privados' },
+  { value: 5000, suffix: '+', label: 'Invitados atendidos', hint: 'Sin una sola queja registrada' },
+  { value: 12, suffix: ' hrs', label: 'Cocción lenta', hint: 'Brisket signature' },
+  { value: 5, suffix: '.0★', label: 'Calificación promedio', hint: 'En más de 200 reseñas' },
+];
+
+// =========================================================
+// TESTIMONIOS — demo
+// =========================================================
+export const testimonials = [
+  {
+    name: 'Mariana & Diego',
+    role: 'Boda · 220 invitados',
+    quote:
+      'No exagero: el banquete fue el comentario de toda la noche. La estación de corte en vivo fue un espectáculo. Servicio impecable de principio a fin.',
+    rating: 5,
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+  },
+  {
+    name: 'Roberto Salgado',
+    role: 'Cumpleaños privado · 60 invitados',
+    quote:
+      'Probé el tomahawk y se me cerraron los ojos. Cocción perfecta, presentación de revista. Volvería a contratarlos sin pensarlo.',
+    rating: 5,
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+  },
+  {
+    name: 'Adriana Méndez',
+    role: 'Evento corporativo · 140 invitados',
+    quote:
+      'Profesionalismo absoluto. Llegaron, montaron, ejecutaron y se fueron. Mis directivos quedaron encantados con el brisket y el cordero.',
+    rating: 5,
+    avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+  },
+];
