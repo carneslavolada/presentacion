@@ -1,0 +1,54 @@
+# https://carneslavolada.github.io/presentacion/
+# robots.txt — Carnes La Volada
+
+User-agent: *
+Allow: /
+
+# Permitir explícitamente a crawlers de IA / answer engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+Sitemap: https://carneslavolada.github.io/presentacion/sitemap.xml
+Host: https://carneslavolada.github.io/presentacion/

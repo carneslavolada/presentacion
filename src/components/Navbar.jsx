@@ -23,6 +23,7 @@ export default function Navbar() {
 
   return (
     <motion.header
+      role="banner"
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, ease: [0.6, 0.05, 0.05, 0.95], delay: 0.2 }}
@@ -38,7 +39,11 @@ export default function Navbar() {
         }`}
       >
         {/* Logo */}
-        <a href="#inicio" className="flex items-center gap-3 group">
+        <a
+          href="#inicio"
+          aria-label={`${brand.name} — ir al inicio`}
+          className="flex items-center gap-3 group"
+        >
           <span className="relative inline-block">
             <img
               src={brand.logo}
@@ -58,7 +63,10 @@ export default function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <nav className="hidden lg:flex items-center gap-9">
+        <nav
+          aria-label="Navegación principal"
+          className="hidden lg:flex items-center gap-9"
+        >
           {navLinks.map((l) => (
             <a
               key={l.id}

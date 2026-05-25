@@ -87,7 +87,7 @@ html.lenis body {
   }
 
   .text-outline {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
     color: transparent;
   }
 
@@ -123,15 +123,83 @@ html.lenis body {
     );
   }
 
-  /* Grano fílmico sutil */
+  /* Grano fílmico animado — drift sutil que añade vida al ruido */
   .grain::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -10%; /* Holgura para el drift sin descubrir bordes */
     pointer-events: none;
     opacity: 0.06;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain-drift 22s steps(8) infinite;
+    will-change: transform;
+  }
+  @keyframes grain-drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    20% { transform: translate3d(-2%, 1%, 0); }
+    40% { transform: translate3d(1%, -2%, 0); }
+    60% { transform: translate3d(-1%, 2%, 0); }
+    80% { transform: translate3d(2%, -1%, 0); }
+  }
+
+  /* Haze cinematográfico — bloom cálido inferior (estilo neblina/humo) */
+  .haze-bottom {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 32vh;
+    pointer-events: none;
+    background:
+      radial-gradient(80% 100% at 50% 100%, rgba(255, 106, 19, 0.22), transparent 70%),
+      radial-gradient(50% 80% at 50% 100%, rgba(224, 33, 11, 0.16), transparent 65%);
+    mix-blend-mode: screen;
+  }
+
+  /* Bloom suave reusable — luces volumétricas */
+  .bloom-warm {
+    background: radial-gradient(
+      60% 60% at 50% 50%,
+      rgba(255, 176, 46, 0.14) 0%,
+      rgba(255, 106, 19, 0.08) 35%,
+      transparent 70%
+    );
+    filter: blur(40px);
+  }
+
+  /* Breath — escala respirante muy lenta (efecto "cámara viva") */
+  @keyframes breath {
+    0%, 100% { transform: scale(1.02); }
+    50% { transform: scale(1.08); }
+  }
+  .animate-breath {
+    animation: breath 18s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Drifts ambientales — para AmbientLight global */
+  @keyframes drift-a {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(8vw, -6vh, 0) scale(1.12); }
+  }
+  @keyframes drift-b {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-10vw, 8vh, 0) scale(0.95); }
+  }
+  @keyframes drift-c {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(6vw, 5vh, 0) scale(1.06); }
+  }
+  .animate-drift-a { animation: drift-a 42s ease-in-out infinite; will-change: transform; }
+  .animate-drift-b { animation: drift-b 56s ease-in-out infinite; will-change: transform; }
+  .animate-drift-c { animation: drift-c 48s ease-in-out infinite; will-change: transform; }
+
+  /* Pulso de glow ember — para acentos */
+  @keyframes ember-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  .animate-ember-pulse {
+    animation: ember-pulse 4.5s ease-in-out infinite;
   }
 
   /* Borde con gradiente animado (estilo Awwwards) */

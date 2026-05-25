@@ -43,28 +43,32 @@ export default function Hero() {
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
-  // Reveal palabra-por-palabra con GSAP — anclado al hero con ScrollTrigger
+  // Reveal palabra-por-palabra con GSAP — timing cinematográfico afinado:
+  //  - duración más larga (1.3s) con ease "expo.out" para una entrada
+  //    decisiva pero suave
+  //  - skewY sutil para añadir energía sin rotar el caracter
+  //  - stagger 0.11 — espacio para que cada palabra "respire"
   useEffect(() => {
     if (!titleRef.current) return;
     const words = titleRef.current.querySelectorAll('.word');
     const ctx = gsap.context(() => {
       gsap.fromTo(
         words,
-        { y: '110%', opacity: 0, rotate: 3 },
+        { yPercent: 110, opacity: 0, skewY: 6 },
         {
-          y: '0%',
+          yPercent: 0,
           opacity: 1,
-          rotate: 0,
-          duration: 1.1,
-          ease: 'power4.out',
-          stagger: 0.08,
-          delay: 0.35,
+          skewY: 0,
+          duration: 1.3,
+          ease: 'expo.out',
+          stagger: 0.11,
+          delay: 0.4,
         },
       );
 
-      // Sutil parallax adicional al headline mientras se hace scroll
+      // Parallax del headline anclado al scroll del hero
       gsap.to(titleRef.current, {
-        yPercent: -10,
+        yPercent: -12,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,
@@ -82,22 +86,27 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="inicio"
+      aria-labelledby="hero-title"
       className="relative min-h-[100svh] w-full overflow-hidden grain vignette flex items-center"
     >
-      {/* ============ CAPA 0 — Imagen base ============ */}
+      {/* ============ CAPA 0 — Imagen base con breathing ============ */}
       <motion.div
         style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 z-0"
       >
-        <motion.img
-          ref={heroImgRef}
-          src={heroImage}
-          alt=""
-          initial={{ scale: 1.2, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.55 }}
-          transition={{ duration: 2.4, ease: [0.6, 0.05, 0.05, 0.95] }}
-          className="w-full h-full object-cover"
-        />
+        {/* Wrapper con breath infinite — ilusión de cámara viva (18s, ease in/out) */}
+        <div className="absolute inset-0 animate-breath origin-center will-change-transform">
+          <motion.img
+            ref={heroImgRef}
+            src={heroImage}
+            alt=""
+            initial={{ scale: 1.2, opacity: 0 }}
+            animate={{ scale: 1, opacity: 0.55 }}
+            transition={{ duration: 2.4, ease: [0.6, 0.05, 0.05, 0.95] }}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        {/* Capas de oscurecimiento direccional — refuerzan composición editorial */}
         <div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/70 to-ink" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/40 to-transparent" />
       </motion.div>
@@ -147,6 +156,11 @@ export default function Hero() {
       {/* ============ CAPA 4 — Partículas brasas ============ */}
       <Embers />
 
+      {/* ============ CAPA 4b — Haze cinematográfico inferior ============
+          Bloom cálido screen-blend en la base. Da sensación de "humo
+          iluminado" y conecta la sección con la siguiente sin corte. */}
+      <div className="haze-bottom z-[3]" aria-hidden="true" />
+
       {/* ============ CAPA 5 — Contenido ============ */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
@@ -165,18 +179,26 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        {/* Headline */}
+        {/* Headline — la única <h1> del documento (SEO).
+            Tamaño fluido vía clamp() para escalado continuo sin saltos
+            entre breakpoints. Tracking ligeramente más amplio en mobile
+            mediante leading optimizado. */}
         <h1
+          id="hero-title"
           ref={titleRef}
-          className="font-display tracking-cinema text-white leading-[0.85] text-[18vw] sm:text-[13vw] md:text-[10rem] lg:text-[12rem] xl:text-[13.5rem]"
+          style={{
+            fontSize: 'clamp(3.75rem, 13vw, 13.5rem)',
+            lineHeight: '0.86',
+          }}
+          className="font-display tracking-cinema text-white"
         >
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden pb-[0.05em]">
             <span className="word inline-block">Sabor</span>{' '}
             <span className="word inline-block text-gradient-fire text-shadow-fire">
               forjado
             </span>
           </span>
-          <span className="block overflow-hidden -mt-2 sm:-mt-4">
+          <span className="block overflow-hidden -mt-1 sm:-mt-3 pb-[0.05em]">
             <span className="word inline-block text-outline">al</span>{' '}
             <span className="word inline-block">fuego.</span>
           </span>
