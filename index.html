@@ -56,13 +56,14 @@
       property="og:description"
       content="Buffet privado de carnes asadas para bodas, cumpleaños y eventos corporativos. Corte en vivo, carbón natural, servicio premium en México."
     />
+    <!-- Imagen OG/Twitter alojada localmente — robusta frente a caducidad
+         de URLs externas. Cuando se diseñe una imagen 1200×630 dedicada
+         con logo + tagline, reemplazar aquí y restaurar width/height. -->
     <meta
       property="og:image"
-      content="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&h=630&q=80"
+      content="https://carneslavolada.github.io/presentacion/buffet_especial.jpg"
     />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Carnes asadas premium al carbón — Carnes La Volada" />
+    <meta property="og:image:alt" content="Buffet gourmet de carnes asadas — Carnes La Volada" />
 
     <!-- =========================================================
          TWITTER / X
@@ -75,9 +76,9 @@
     />
     <meta
       name="twitter:image"
-      content="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&h=630&q=80"
+      content="https://carneslavolada.github.io/presentacion/buffet_especial.jpg"
     />
-    <meta name="twitter:image:alt" content="Carnes asadas premium al carbón — Carnes La Volada" />
+    <meta name="twitter:image:alt" content="Buffet gourmet de carnes asadas — Carnes La Volada" />
 
     <!-- =========================================================
          PRECONNECT / PRELOAD — performance crítico
@@ -86,6 +87,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
+    <!-- Preload del hero image (LCP). Misma URL que en src/data/site.js
+         heroImage — debe mantenerse sincronizado. -->
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80"
+    />
 
     <link
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap"
@@ -96,8 +106,19 @@
          STRUCTURED DATA / JSON-LD
          (schema.org · Organization · LocalBusiness · CateringService
           · WebSite · FAQPage · BreadcrumbList)
-         Optimizado para Google Rich Results, AI Overviews,
-         Perplexity, ChatGPT browsing y Bing Copilot.
+
+         IMPORTANTE — política de datos verificables:
+         Sólo se exponen claims que pueden comprobarse contra el sitio.
+         No se incluyen aggregateRating, reviews, telephone, email ni
+         sameAs hasta tener datos reales y verificables. Google penaliza
+         datos estructurados inventados (manual action).
+
+         Cuando se tengan datos reales, restaurar en cada @type:
+          - Organization.sameAs       (URLs reales de redes)
+          - Organization.contactPoint (telephone real)
+          - LocalBusiness.telephone   (E.164: "+52..."
+          - LocalBusiness.email
+          - LocalBusiness.aggregateRating + review[]  (sólo si verificables)
          ========================================================= -->
     <script type="application/ld+json">
     {
@@ -117,19 +138,7 @@
           },
           "image": "https://carneslavolada.github.io/presentacion/logo.jpg",
           "description": "Servicio gourmet de buffet de carnes asadas para bodas, cumpleaños, bautizos y eventos privados en México.",
-          "slogan": "Cocinamos el momento. Servimos la memoria.",
-          "sameAs": [
-            "https://instagram.com/",
-            "https://facebook.com/",
-            "https://tiktok.com/"
-          ],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+52-000-000-0000",
-            "contactType": "reservations",
-            "areaServed": "MX",
-            "availableLanguage": ["Spanish", "es-MX"]
-          }
+          "slogan": "Cocinamos el momento. Servimos la memoria."
         },
         {
           "@type": ["LocalBusiness", "FoodEstablishment"],
@@ -137,8 +146,6 @@
           "name": "Carnes La Volada",
           "image": "https://carneslavolada.github.io/presentacion/logo.jpg",
           "url": "https://carneslavolada.github.io/presentacion/",
-          "telephone": "+52-000-000-0000",
-          "email": "reservas@carneslavolada.mx",
           "priceRange": "$$$",
           "servesCuisine": ["Carnes asadas", "BBQ", "Parrilla", "Gourmet"],
           "address": {
@@ -159,34 +166,7 @@
             ],
             "opens": "09:00",
             "closes": "22:00"
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5.0",
-            "reviewCount": "200",
-            "bestRating": "5",
-            "worstRating": "1"
-          },
-          "review": [
-            {
-              "@type": "Review",
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-              "author": { "@type": "Person", "name": "Mariana & Diego" },
-              "reviewBody": "El banquete fue el comentario de toda la noche. La estación de corte en vivo fue un espectáculo. Servicio impecable de principio a fin."
-            },
-            {
-              "@type": "Review",
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-              "author": { "@type": "Person", "name": "Roberto Salgado" },
-              "reviewBody": "Probé el tomahawk y se me cerraron los ojos. Cocción perfecta, presentación de revista."
-            },
-            {
-              "@type": "Review",
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-              "author": { "@type": "Person", "name": "Adriana Méndez" },
-              "reviewBody": "Profesionalismo absoluto. Llegaron, montaron, ejecutaron y se fueron. Mis directivos quedaron encantados."
-            }
-          ]
+          }
         },
         {
           "@type": "Service",

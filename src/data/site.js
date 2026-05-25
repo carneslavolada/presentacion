@@ -3,22 +3,32 @@ import logo from '../assets/logo.jpg';
 import buffetClasico from '../assets/buffet_clasico.jpg';
 import buffetEspecial from '../assets/buffet_especial.jpg';
 
+// ============================================================
+// ⚠️  DATOS DE CONTACTO — PLACEHOLDERS DE DEMO
+// ============================================================
+// Los siguientes campos NO son datos reales del negocio. Antes de
+// publicar oficialmente, reemplazar TODOS por información verificada.
+// Mientras sean placeholders, NO aparecen en el JSON-LD (index.html)
+// para evitar penalizaciones SEO y exposición legal.
+// Campos a actualizar: phone, whatsapp, email, social.{instagram,
+// facebook, tiktok}.
+// ============================================================
 export const brand = {
   name: 'Carnes La Volada',
   short: 'La Volada',
   tagline: 'Buffet Gourmet de Carnes Asadas',
   claim: 'Cocinamos el momento. Servimos la memoria.',
   logo,
-  phone: '+52 000 000 0000',
-  whatsapp: '5210000000000', // sin "+" — formato wa.me
-  email: 'reservas@carneslavolada.mx',
+  phone: '+52 000 000 0000',        // PLACEHOLDER
+  whatsapp: '5210000000000',         // PLACEHOLDER — formato wa.me sin "+"
+  email: 'reservas@carneslavolada.mx', // PLACEHOLDER
   city: 'México',
   hours: 'Lun – Dom · 9:00 a 22:00',
   address: 'Servicio a domicilio · Zona metropolitana',
   social: {
-    instagram: 'https://instagram.com/',
-    facebook: 'https://facebook.com/',
-    tiktok: 'https://tiktok.com/',
+    instagram: 'https://instagram.com/', // PLACEHOLDER
+    facebook: 'https://facebook.com/',   // PLACEHOLDER
+    tiktok: 'https://tiktok.com/',       // PLACEHOLDER
   },
 };
 
@@ -156,7 +166,18 @@ export const packages = [
   },
 ];
 
-// Galería ampliada (Unsplash temporal — reemplazables vía site.js)
+// ============================================================
+// ⚠️  IMÁGENES EXTERNAS TEMPORALES (Unsplash)
+// ============================================================
+// Las siguientes URLs dependen de un dominio externo y pueden cambiar
+// sin aviso. Antes de producción real:
+//   1. Reemplazar con fotografías propias del negocio.
+//   2. Hostear en src/assets/ y exportar como imports (para que Vite
+//      las bundle, optimice y haga hash).
+//   3. Considerar formatos AVIF/WebP con <picture> + srcset.
+// Aplica a: gallery, heroImage, heroAccent, story[].image,
+// testimonials[].avatar.
+// ============================================================
 export const gallery = [
   'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1200&q=80',
   'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
