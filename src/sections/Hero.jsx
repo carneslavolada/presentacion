@@ -1,9 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FiArrowRight, FiPlay, FiStar } from 'react-icons/fi';
-import Embers from '../components/Embers';
 import Button from '../components/Button';
 import useMouseParallax from '../hooks/useMouseParallax';
 import {
@@ -13,6 +10,24 @@ import {
   heroBadges,
   stats,
 } from '../data/site';
+
+// Variants para el reveal palabra-por-palabra (Framer Motion).
+//  - stagger 0.11s para que cada palabra "respire"
+//  - skewY 6° → 0° + yPercent 110 → 0
+//  - ease cinematográfico, duración 1.3s
+const titleContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.11, delayChildren: 0.4 } },
+};
+const titleWord = {
+  hidden: { yPercent: 110, opacity: 0, skewY: 6 },
+  show: {
+    yPercent: 0,
+    opacity: 1,
+    skewY: 0,
+    transition: { duration: 1.3, ease: [0.16, 1, 0.3, 1] }, // ≈ expo.out
+  },
+};
 
 /**
  * Hero cinematográfico premium.
@@ -27,13 +42,14 @@ import {
  */
 export default function Hero() {
   const sectionRef = useRef(null);
-  const titleRef = useRef(null);
   const heroImgRef = useRef(null);
 
   // Parallax con mouse en capas decorativas
   useMouseParallax(sectionRef);
 
-  // Parallax basado en scroll para el fondo (framer-motion)
+  // Parallax basado en scroll para el hero (framer-motion).
+  // Todos los transforms derivados de un único scrollYProgress — un solo
+  // observer y cálculos compartidos.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -42,45 +58,9 @@ export default function Hero() {
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-
-  // Reveal palabra-por-palabra con GSAP — timing cinematográfico afinado:
-  //  - duración más larga (1.3s) con ease "expo.out" para una entrada
-  //    decisiva pero suave
-  //  - skewY sutil para añadir energía sin rotar el caracter
-  //  - stagger 0.11 — espacio para que cada palabra "respire"
-  useEffect(() => {
-    if (!titleRef.current) return;
-    const words = titleRef.current.querySelectorAll('.word');
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        words,
-        { yPercent: 110, opacity: 0, skewY: 6 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          skewY: 0,
-          duration: 1.3,
-          ease: 'expo.out',
-          stagger: 0.11,
-          delay: 0.4,
-        },
-      );
-
-      // Parallax del headline anclado al scroll del hero
-      gsap.to(titleRef.current, {
-        yPercent: -12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  // Parallax adicional del titular — se mueve más rápido que el contenido
+  // global para crear sensación de profundidad entre capas.
+  const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '-22%']);
 
   return (
     <section
@@ -153,10 +133,10 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* ============ CAPA 4 — Partículas brasas ============ */}
-      <Embers />
+      {/* Las partículas brasas viven en App.jsx como capa global fixed
+          — flotan por todo el sitio en lugar de confinarse al hero. */}
 
-      {/* ============ CAPA 4b — Haze cinematográfico inferior ============
+      {/* ============ CAPA 4 — Haze cinematográfico inferior ============
           Bloom cálido screen-blend en la base. Da sensación de "humo
           iluminado" y conecta la sección con la siguiente sin corte. */}
       <div className="haze-bottom z-[3]" aria-hidden="true" />
@@ -180,29 +160,44 @@ export default function Hero() {
         </motion.div>
 
         {/* Headline — la única <h1> del documento (SEO).
-            Tamaño fluido vía clamp() para escalado continuo sin saltos
-            entre breakpoints. Tracking ligeramente más amplio en mobile
-            mediante leading optimizado. */}
-        <h1
+            Tamaño fluido vía clamp() para escalado continuo sin saltos.
+            Reveal palabra-por-palabra con Framer Motion variants
+            (sin GSAP). Parallax adicional vía useTransform → titleY. */}
+        <motion.h1
           id="hero-title"
-          ref={titleRef}
+          variants={titleContainer}
+          initial="hidden"
+          animate="show"
           style={{
             fontSize: 'clamp(3.75rem, 13vw, 13.5rem)',
             lineHeight: '0.86',
+            y: titleY,
           }}
           className="font-display tracking-cinema text-white"
         >
           <span className="block overflow-hidden pb-[0.05em]">
-            <span className="word inline-block">Sabor</span>{' '}
-            <span className="word inline-block text-gradient-fire text-shadow-fire">
+            <motion.span variants={titleWord} className="inline-block">
+              Sabor
+            </motion.span>{' '}
+            <motion.span
+              variants={titleWord}
+              className="inline-block text-gradient-fire text-shadow-fire"
+            >
               forjado
-            </span>
+            </motion.span>
           </span>
           <span className="block overflow-hidden -mt-1 sm:-mt-3 pb-[0.05em]">
-            <span className="word inline-block text-outline">al</span>{' '}
-            <span className="word inline-block">fuego.</span>
+            <motion.span
+              variants={titleWord}
+              className="inline-block text-outline"
+            >
+              al
+            </motion.span>{' '}
+            <motion.span variants={titleWord} className="inline-block">
+              fuego.
+            </motion.span>
           </span>
-        </h1>
+        </motion.h1>
 
         {/* Badges row */}
         <motion.ul

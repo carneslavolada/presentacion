@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
-import Embers from '../components/Embers';
 import Button from '../components/Button';
 import { brand } from '../data/site';
 
@@ -34,8 +33,7 @@ export default function FinalCTA() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink pointer-events-none" />
 
-      {/* Partículas brasas (densidad menor — ya hay mucho glow) */}
-      <Embers density={0.0001} />
+      {/* Las partículas brasas son globales (App.jsx) — no se duplican aquí. */}
 
       <div className="relative max-w-6xl mx-auto text-center">
         {/* Eyebrow */}

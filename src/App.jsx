@@ -3,6 +3,7 @@ import useLenis from './hooks/useLenis';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import AmbientLight from './components/AmbientLight';
+import Embers from './components/Embers';
 import Hero from './sections/Hero';
 
 // Lazy-load del resto de secciones para mejorar el TTI.
@@ -28,6 +29,8 @@ export default function App() {
     <div className="relative bg-ink text-white min-h-screen overflow-x-clip">
       {/* Capa atmosférica global — fixed, blend screen sobre toda la página */}
       <AmbientLight />
+      {/* Brasas globales — flotan por todo el viewport en cualquier sección */}
+      <Embers />
       <ScrollProgress />
       <Navbar />
       {/* id="contenido" — target del skip-link en index.html (a11y) */}

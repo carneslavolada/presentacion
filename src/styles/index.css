@@ -283,15 +283,8 @@ html.lenis body {
   }
 }
 
-/* =========================================================
-   PARTÍCULAS
-   ========================================================= */
-.ember-canvas {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-}
+/* Las partículas (Embers) gestionan su propio posicionamiento desde
+   el componente mediante utilidades Tailwind — no requieren clase CSS. */
 
 /* =========================================================
    SCROLL PROGRESS (barra superior)

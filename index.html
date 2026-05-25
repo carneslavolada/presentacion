@@ -61,7 +61,7 @@
          con logo + tagline, reemplazar aquí y restaurar width/height. -->
     <meta
       property="og:image"
-      content="https://carneslavolada.github.io/presentacion/buffet_especial.jpg"
+      content="https://carneslavolada.github.io/presentacion/logo.jpg"
     />
     <meta property="og:image:alt" content="Buffet gourmet de carnes asadas — Carnes La Volada" />
 
@@ -106,6 +106,13 @@
          STRUCTURED DATA / JSON-LD
          (schema.org · Organization · LocalBusiness · CateringService
           · WebSite · FAQPage · BreadcrumbList)
+
+         FAQPage: inyectado en build-time por el plugin `faq-jsonld`
+         (vite.config.js) leyendo desde src/data/faqs.json. El plugin
+         sustituye el token placeholder (string entrecomillado dentro
+         del @graph) por el objeto FAQPage generado. Editar SÓLO
+         faqs.json para mantener la consistencia con la sección
+         visible de la página.
 
          IMPORTANTE — política de datos verificables:
          Sólo se exponen claims que pueden comprobarse contra el sitio.
@@ -219,68 +226,7 @@
             "@id": "https://carneslavolada.github.io/presentacion/#organization"
           }
         },
-        {
-          "@type": "FAQPage",
-          "@id": "https://carneslavolada.github.io/presentacion/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "¿Qué incluye el buffet de carnes asadas de Carnes La Volada?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "El buffet incluye cortes premium cocinados al carbón natural, guarniciones gourmet, estación de salsas artesanales, pan recién horneado, montaje completo, vajilla y servicio profesional. La Especial añade brisket de 12 horas, tomahawk, cordero y corte en vivo frente a tus invitados."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Atienden bodas y eventos grandes?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sí. Carnes La Volada se especializa en bodas, eventos corporativos y celebraciones privadas. Atendemos eventos desde 80 hasta más de 500 invitados con equipo profesional, parrilleros expertos y montaje completo."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Cuántas personas como mínimo se necesitan para contratar el servicio?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "El mínimo para el buffet La Clásica es de 80 invitados. Para grupos más pequeños diseñamos paquetes íntimos personalizados según el tipo de evento."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Qué tipo de carnes ofrecen?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Ofrecemos brisket de res cocinado 12 horas, tomahawk premium, costilla BBQ artesanal, arrachera marinada 24 horas, cordero al carbón, pollo a las hierbas y estaciones de tacos de corte. Todos los cortes son seleccionados y cocinados sobre leña de mezquite y carbón natural."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Incluyen parrilleros profesionales en el servicio?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sí. Cada evento incluye parrilleros expertos con más de una década de experiencia, además del equipo de montaje y servicio. Llegamos con horas de anticipación, cocinamos en vivo y dejamos el lugar impecable al finalizar."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿En qué zonas de México ofrecen el servicio?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Cubrimos eventos en Ciudad de México y zona metropolitana. Para eventos en otras ciudades dentro de la República Mexicana cotizamos a la medida."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Cómo solicito una cotización para mi evento?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Puedes solicitar tu cotización por WhatsApp, llamada telefónica o correo electrónico. Te respondemos con una propuesta personalizada en menos de 24 horas."
-              }
-            }
-          ]
-        },
+        "__FAQ_SCHEMA__",
         {
           "@type": "BreadcrumbList",
           "@id": "https://carneslavolada.github.io/presentacion/#breadcrumbs",

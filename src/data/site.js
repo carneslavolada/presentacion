@@ -305,35 +305,12 @@ export const testimonials = [
 
 // =========================================================
 // FAQ — preguntas frecuentes (optimizado AEO / FAQPage schema)
-// Las preguntas y respuestas espejan el JSON-LD en index.html.
 // =========================================================
-export const faqs = [
-  {
-    q: '¿Qué incluye el buffet de carnes asadas de Carnes La Volada?',
-    a: 'El buffet incluye cortes premium cocinados al carbón natural, guarniciones gourmet, estación de salsas artesanales, pan recién horneado, montaje completo, vajilla y servicio profesional. La Especial añade brisket de 12 horas, tomahawk, cordero y corte en vivo frente a tus invitados.',
-  },
-  {
-    q: '¿Atienden bodas y eventos grandes?',
-    a: 'Sí. Carnes La Volada se especializa en bodas, eventos corporativos y celebraciones privadas. Atendemos eventos desde 80 hasta más de 500 invitados con equipo profesional, parrilleros expertos y montaje completo.',
-  },
-  {
-    q: '¿Cuántas personas como mínimo se necesitan para contratar el servicio?',
-    a: 'El mínimo para el buffet La Clásica es de 80 invitados. Para grupos más pequeños diseñamos paquetes íntimos personalizados según el tipo de evento.',
-  },
-  {
-    q: '¿Qué tipo de carnes ofrecen?',
-    a: 'Ofrecemos brisket de res cocinado 12 horas, tomahawk premium, costilla BBQ artesanal, arrachera marinada 24 horas, cordero al carbón, pollo a las hierbas y estaciones de tacos de corte. Todos los cortes son seleccionados y cocinados sobre leña de mezquite y carbón natural.',
-  },
-  {
-    q: '¿Incluyen parrilleros profesionales en el servicio?',
-    a: 'Sí. Cada evento incluye parrilleros expertos con más de una década de experiencia, además del equipo de montaje y servicio. Llegamos con horas de anticipación, cocinamos en vivo y dejamos el lugar impecable al finalizar.',
-  },
-  {
-    q: '¿En qué zonas de México ofrecen el servicio?',
-    a: 'Cubrimos eventos en Ciudad de México y zona metropolitana. Para eventos en otras ciudades dentro de la República Mexicana cotizamos a la medida.',
-  },
-  {
-    q: '¿Cómo solicito una cotización para mi evento?',
-    a: 'Puedes solicitar tu cotización por WhatsApp, llamada telefónica o correo electrónico. Te respondemos con una propuesta personalizada en menos de 24 horas.',
-  },
-];
+// Source of truth única: src/data/faqs.json
+// El mismo archivo es leído por:
+//   1) Esta UI (re-export abajo, importado por sections/FAQ.jsx)
+//   2) Vite plugin `faq-jsonld` (vite.config.js) que inyecta el bloque
+//      FAQPage del schema.org en index.html en build time.
+// Editar SOLO faqs.json — ambos consumidores se actualizan automáticamente.
+import faqsData from './faqs.json';
+export const faqs = faqsData;
