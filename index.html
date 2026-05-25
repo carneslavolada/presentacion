@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- =========================================================
+         SEO BÁSICO
+         ========================================================= -->
+    <title>Carnes La Volada · Buffet Gourmet de Carnes Asadas para Bodas y Eventos en México</title>
+    <meta
+      name="description"
+      content="Carnes La Volada es un servicio gourmet de buffet de carnes asadas para bodas, cumpleaños, bautizos y eventos privados en México. Corte en vivo, cocción al carbón natural y servicio premium con +250 eventos realizados."
+    />
+    <meta
+      name="keywords"
+      content="buffet de carnes, catering carnes asadas, parrillada para eventos, buffet para bodas, catering gourmet, carnes asadas para eventos, parrilladas a domicilio, corte en vivo, asado gourmet, buffet de carnes premium, México"
+    />
+    <meta name="author" content="Carnes La Volada" />
+    <meta name="publisher" content="Carnes La Volada" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    <meta name="theme-color" content="#070403" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=yes" />
+    <meta name="geo.region" content="MX" />
+    <meta name="geo.placename" content="México" />
+
+    <!-- Canonical y alternates -->
+    <link rel="canonical" href="https://carneslavolada.github.io/presentacion/" />
+    <link rel="alternate" hreflang="es-MX" href="https://carneslavolada.github.io/presentacion/" />
+    <link rel="alternate" hreflang="x-default" href="https://carneslavolada.github.io/presentacion/" />
+
+    <!-- Sitemap reference -->
+    <link rel="sitemap" type="application/xml" href="./sitemap.xml" />
+
+    <!-- =========================================================
+         FAVICONS / PWA-LIKE
+         ========================================================= -->
+    <link rel="icon" type="image/jpeg" href="/presentacion/assets/logo-BWNoksxN.jpg" />
+    <link rel="apple-touch-icon" href="/presentacion/assets/logo-BWNoksxN.jpg" />
+    <link rel="mask-icon" href="/presentacion/assets/logo-BWNoksxN.jpg" color="#ff6a13" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+
+    <!-- =========================================================
+         OPEN GRAPH (Facebook, LinkedIn, WhatsApp, Telegram)
+         ========================================================= -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Carnes La Volada" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content="https://carneslavolada.github.io/presentacion/" />
+    <meta property="og:title" content="Carnes La Volada · Buffet Gourmet de Carnes Asadas para Eventos" />
+    <meta
+      property="og:description"
+      content="Buffet privado de carnes asadas para bodas, cumpleaños y eventos corporativos. Corte en vivo, carbón natural, servicio premium en México."
+    />
+    <!-- Imagen OG/Twitter alojada localmente — robusta frente a caducidad
+         de URLs externas. Cuando se diseñe una imagen 1200×630 dedicada
+         con logo + tagline, reemplazar aquí y restaurar width/height. -->
+    <meta
+      property="og:image"
+      content="https://carneslavolada.github.io/presentacion/logo.jpg"
+    />
+    <meta property="og:image:alt" content="Buffet gourmet de carnes asadas — Carnes La Volada" />
+
+    <!-- =========================================================
+         TWITTER / X
+         ========================================================= -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Carnes La Volada · Buffet Gourmet de Carnes Asadas" />
+    <meta
+      name="twitter:description"
+      content="Servicio premium de buffet de carnes asadas para bodas, cumpleaños y eventos privados. Corte en vivo, carbón natural."
+    />
+    <meta
+      name="twitter:image"
+      content="https://carneslavolada.github.io/presentacion/logo.jpg"
+    />
+    <meta name="twitter:image:alt" content="Buffet gourmet de carnes asadas — Carnes La Volada" />
+
+    <!-- =========================================================
+         PRECONNECT / PRELOAD — performance crítico
+         ========================================================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
+    <!-- Preload del hero image (LCP). Misma URL que en src/data/site.js
+         heroImage — debe mantenerse sincronizado. -->
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- =========================================================
+         STRUCTURED DATA / JSON-LD
+         (schema.org · Organization · LocalBusiness · CateringService
+          · WebSite · FAQPage · BreadcrumbList)
+
+         FAQPage: inyectado en build-time por el plugin `faq-jsonld`
+         (vite.config.js) leyendo desde src/data/faqs.json. El plugin
+         sustituye el token placeholder (string entrecomillado dentro
+         del @graph) por el objeto FAQPage generado. Editar SÓLO
+         faqs.json para mantener la consistencia con la sección
+         visible de la página.
+
+         IMPORTANTE — política de datos verificables:
+         Sólo se exponen claims que pueden comprobarse contra el sitio.
+         No se incluyen aggregateRating, reviews, telephone, email ni
+         sameAs hasta tener datos reales y verificables. Google penaliza
+         datos estructurados inventados (manual action).
+
+         Cuando se tengan datos reales, restaurar en cada @type:
+          - Organization.sameAs       (URLs reales de redes)
+          - Organization.contactPoint (telephone real)
+          - LocalBusiness.telephone   (E.164: "+52..."
+          - LocalBusiness.email
+          - LocalBusiness.aggregateRating + review[]  (sólo si verificables)
+         ========================================================= -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://carneslavolada.github.io/presentacion/#organization",
+          "name": "Carnes La Volada",
+          "alternateName": "La Volada",
+          "url": "https://carneslavolada.github.io/presentacion/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://carneslavolada.github.io/presentacion/logo.jpg",
+            "width": 512,
+            "height": 512
+          },
+          "image": "https://carneslavolada.github.io/presentacion/logo.jpg",
+          "description": "Servicio gourmet de buffet de carnes asadas para bodas, cumpleaños, bautizos y eventos privados en México.",
+          "slogan": "Cocinamos el momento. Servimos la memoria."
+        },
+        {
+          "@type": ["LocalBusiness", "FoodEstablishment"],
+          "@id": "https://carneslavolada.github.io/presentacion/#localbusiness",
+          "name": "Carnes La Volada",
+          "image": "https://carneslavolada.github.io/presentacion/logo.jpg",
+          "url": "https://carneslavolada.github.io/presentacion/",
+          "priceRange": "$$$",
+          "servesCuisine": ["Carnes asadas", "BBQ", "Parrilla", "Gourmet"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "MX",
+            "addressLocality": "México",
+            "addressRegion": "Zona metropolitana"
+          },
+          "areaServed": [
+            { "@type": "Country", "name": "México" },
+            { "@type": "City", "name": "Ciudad de México" }
+          ],
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday", "Tuesday", "Wednesday", "Thursday",
+              "Friday", "Saturday", "Sunday"
+            ],
+            "opens": "09:00",
+            "closes": "22:00"
+          }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://carneslavolada.github.io/presentacion/#catering-service",
+          "serviceType": "Catering de carnes asadas y buffet gourmet",
+          "name": "Buffet Gourmet de Carnes Asadas Carnes La Volada",
+          "description": "Servicio profesional de buffet de carnes asadas para eventos privados: bodas, cumpleaños, bautizos, eventos corporativos y reuniones sociales. Incluye cortes premium, cocción al carbón natural, corte en vivo y montaje completo.",
+          "provider": {
+            "@id": "https://carneslavolada.github.io/presentacion/#organization"
+          },
+          "areaServed": [
+            { "@type": "Country", "name": "México" }
+          ],
+          "category": "Catering",
+          "audience": {
+            "@type": "Audience",
+            "audienceType": "Bodas, cumpleaños, bautizos, eventos corporativos, reuniones privadas"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Buffets disponibles",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Buffet La Clásica",
+                  "description": "Buffet esencial con arrachera marinada, costilla BBQ artesanal, pollo al carbón, tres guarniciones de la casa, estación de salsas artesanales y pan recién horneado. Desde 80 invitados."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Buffet La Especial",
+                  "description": "Experiencia premium con brisket de cocción 12 horas, tomahawk premium al carbón, cordero a las brasas, estación de corte en vivo, cinco guarniciones gourmet, sommelier de salsas firmadas y estación de postres flameados."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://carneslavolada.github.io/presentacion/#website",
+          "url": "https://carneslavolada.github.io/presentacion/",
+          "name": "Carnes La Volada",
+          "description": "Buffet gourmet de carnes asadas para eventos privados en México.",
+          "inLanguage": "es-MX",
+          "publisher": {
+            "@id": "https://carneslavolada.github.io/presentacion/#organization"
+          }
+        },
+        {"@type":"FAQPage","@id":"https://carneslavolada.github.io/presentacion/#faq","mainEntity":[{"@type":"Question","name":"¿Qué incluye el buffet de carnes asadas de Carnes La Volada?","acceptedAnswer":{"@type":"Answer","text":"El buffet incluye cortes premium cocinados al carbón natural, guarniciones gourmet, estación de salsas artesanales, pan recién horneado, montaje completo, vajilla y servicio profesional. La Especial añade brisket de 12 horas, tomahawk, cordero y corte en vivo frente a tus invitados."}},{"@type":"Question","name":"¿Atienden bodas y eventos grandes?","acceptedAnswer":{"@type":"Answer","text":"Sí. Carnes La Volada se especializa en bodas, eventos corporativos y celebraciones privadas. Atendemos eventos desde 80 hasta más de 500 invitados con equipo profesional, parrilleros expertos y montaje completo."}},{"@type":"Question","name":"¿Cuántas personas como mínimo se necesitan para contratar el servicio?","acceptedAnswer":{"@type":"Answer","text":"El mínimo para el buffet La Clásica es de 80 invitados. Para grupos más pequeños diseñamos paquetes íntimos personalizados según el tipo de evento."}},{"@type":"Question","name":"¿Qué tipo de carnes ofrecen?","acceptedAnswer":{"@type":"Answer","text":"Ofrecemos brisket de res cocinado 12 horas, tomahawk premium, costilla BBQ artesanal, arrachera marinada 24 horas, cordero al carbón, pollo a las hierbas y estaciones de tacos de corte. Todos los cortes son seleccionados y cocinados sobre leña de mezquite y carbón natural."}},{"@type":"Question","name":"¿Incluyen parrilleros profesionales en el servicio?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada evento incluye parrilleros expertos con más de una década de experiencia, además del equipo de montaje y servicio. Llegamos con horas de anticipación, cocinamos en vivo y dejamos el lugar impecable al finalizar."}},{"@type":"Question","name":"¿En qué zonas de México ofrecen el servicio?","acceptedAnswer":{"@type":"Answer","text":"Cubrimos eventos en Ciudad de México y zona metropolitana. Para eventos en otras ciudades dentro de la República Mexicana cotizamos a la medida."}},{"@type":"Question","name":"¿Cómo solicito una cotización para mi evento?","acceptedAnswer":{"@type":"Answer","text":"Puedes solicitar tu cotización por WhatsApp, llamada telefónica o correo electrónico. Te respondemos con una propuesta personalizada en menos de 24 horas."}}]},
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://carneslavolada.github.io/presentacion/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://carneslavolada.github.io/presentacion/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/presentacion/assets/index-AqXFk0Vm.js"></script>
+    <link rel="stylesheet" crossorigin href="/presentacion/assets/index-B1_z26FV.css">
+  </head>
+  <body>
+    <!-- Skip link para accesibilidad (lectores de pantalla / teclado) -->
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:bg-flame-orange focus:text-white focus:rounded-full focus:shadow-emberLg"
+    >
+      Saltar al contenido principal
+    </a>
+    <div id="root"></div>
+  </body>
+</html>

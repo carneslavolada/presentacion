@@ -1,0 +1,21 @@
+{
+  "name": "Carnes La Volada — Buffet Gourmet de Carnes Asadas",
+  "short_name": "La Volada",
+  "description": "Buffet gourmet de carnes asadas para bodas, cumpleaños y eventos privados en México.",
+  "start_url": "/presentacion/",
+  "scope": "/presentacion/",
+  "display": "standalone",
+  "background_color": "#070403",
+  "theme_color": "#ff6a13",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "categories": ["food", "lifestyle", "business"],
+  "icons": [
+    {
+      "src": "./logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
